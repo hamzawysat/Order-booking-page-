@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ساتڤيو | SATVIEW - حجز خدمات الصيانة والتركيب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --banner-bg: #f59e0b;
+            --banner-text: #0f172a;
+            --whatsapp: #22c55e;
+            --whatsapp-hover: #16a34a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        /* ثيم رمضان */
+        body.theme-ramadan {
+            --bg-dark: #0a1128;
+            --card-bg: #111c3d;
+            --accent: #fbbf24;
+            --accent-hover: #d97706;
+            --banner-bg: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
+            --banner-text: #fff;
+            --border: #2c3e75;
+        }
+
+        /* ثيم العيد */
+        body.theme-eid {
+            --bg-dark: #0f1f1c;
+            --card-bg: #152e29;
+            --accent: #34d399;
+            --accent-hover: #10b981;
+            --banner-bg: linear-gradient(90deg, #059669, #34d399, #059669);
+            --banner-text: #064e3b;
+            --border: #224a42;
+        }
+
+        /* ثيم العروض والخصومات */
+        body.theme-offer {
+            --accent: #fb7185;
+            --banner-bg: linear-gradient(90deg, #e11d48, #f43f5e);
+            --banner-text: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* بانر المناسبات والعروض */
+        .promo-banner {
+            display: none;
+            background: var(--banner-bg);
+            color: var(--banner-text);
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .content-wrapper {
+            padding: 26px 22px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .logo-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 3px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .holiday-box {
+            display: none;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            color: #fca5a5;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background-color: rgba(15, 23, 42, 0.7);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--whatsapp);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+        }
+
+        .btn-whatsapp:active {
+            transform: scale(0.98);
+        }
+
+        .trust-bar {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .trust-item strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .error-msg {
+            color: #f87171;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- شريط الإعلانات والمناسبات -->
+        <div id="promoBanner" class="promo-banner"></div>
+
+        <div class="content-wrapper">
+            <div class="header">
+                <span class="logo-badge" id="brandBadge">SATVIEW</span>
+                <h1 id="brandName">ساتڤيو</h1>
+                <p>اختر الخدمة والمنطقة وهنوصلك بأقرب فني على واتساب فوراً</p>
+            </div>
+
+            <!-- رسالة الإجازة -->
+            <div id="holidayBox" class="holiday-box"></div>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="service">1. اختر الخدمة المطلوبة *</label>
+                    <select id="service" required>
+                        <option value="" disabled selected>-- اختر الخدمة --</option>
+                        <option value="تركيب طبق دش">تركيب طبق دش</option>
+                        <option value="ظبط إشارة">ظبط إشارة</option>
+                        <option value="تركيب كاميرا DVR">تركيب كاميرا DVR</option>
+                        <option value="تركيب كاميرا WiFi">تركيب كاميرا WiFi</option>
+                        <option value="صيانة للكاميرات">صيانة للكاميرات</option>
+                        <option value="تعليق شاشة">تعليق شاشة</option>
+                        <option value="تغيير ليدات">تغيير ليدات</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="area">2. اختر منطقتك *</label>
+                    <select id="area" required>
+                        <option value="" disabled selected>-- اختر المنطقة --</option>
+                        <option value="المعادي">المعادي</option>
+                        <option value="البساتين">البساتين</option>
+                        <option value="دار السلام">دار السلام</option>
+                        <option value="صقر قريش">صقر قريش</option>
+                        <option value="زهراء المعادي">زهراء المعادي</option>
+                        <option value="دجلة">دجلة</option>
+                        <option value="عرب المعادي">عرب المعادي</option>
+                        <option value="كورنيش المعادي">كورنيش المعادي</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">3. الاسم (للتأكد من جدية الطلب) *</label>
+                    <input type="text" id="name" placeholder="اكتب اسمك هنا" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">4. ملاحظات إضافية (اختياري)</label>
+                    <textarea id="notes" placeholder="مثلاً: نوع الشاشة، عدد الكاميرات، أو أقرب علامة مميزة..."></textarea>
+                </div>
+
+                <div id="errorMsg" class="error-msg">يرجى اختيار الخدمة والمنطقة وكتابة الاسم أولاً.</div>
+
+                <button type="submit" class="btn-whatsapp">
+                    <span>تأكيد الطلب عبر واتساب</span>
+                </button>
+            </form>
+
+            <div class="trust-bar">
+                <div class="trust-item">
+                    <strong>ضمان 14 يوم</strong>
+                    على الصيانة
+                </div>
+                <div class="trust-item">
+                    <strong>سرعة وصول</strong>
+                    داخل نطاق الخدمة
+                </div>
+                <div class="trust-item">
+                    <strong>فنيين معتمدين</strong>
+                    شغل نضيف ومضمون
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ⚙️ لوحة التحكم السريعة (عدّل هنا فقط)
+        // ==========================================
+        const SITE_CONFIG = {
+            // رقم الواتساب (بدون علامة +)
+            whatsappNumber: '201152822263',
+
+            // الثيم: 'default' (عادي) | 'ramadan' (رمضان) | 'eid' (عيد) | 'offer' (عروض)
+            theme: 'default',
+
+            // البانر العلوي (تهنئة أو عرض)
+            showBanner: false, // خليها true عشان يظهر
+            bannerText: '🌙 رمضان كريم من ساتڤيو! خصم 10% على ظبط الإشارة طوال الشهر',
+
+            // إعلان الإجازة (مربع تنبيه فوق الفورم)
+            showHoliday: false, // خليها true عشان يظهر
+            holidayText: 'تنبيه: نحن في إجازة حالياً، يمكنك تسجيل طلبك وسيتم التواصل معك يوم السبت.'
+        };
+        // ==========================================
+
+        // تطبيق الإعدادات تلقائياً
+        if (SITE_CONFIG.theme !== 'default') {
+            document.body.classList.add(`theme-${SITE_CONFIG.theme}`);
+        }
+
+        if (SITE_CONFIG.showBanner && SITE_CONFIG.bannerText) {
+            const banner = document.getElementById('promoBanner');
+            banner.textContent = SITE_CONFIG.bannerText;
+            banner.style.display = 'block';
+        }
+
+        if (SITE_CONFIG.showHoliday && SITE_CONFIG.holidayText) {
+            const holiday = document.getElementById('holidayBox');
+            holiday.textContent = SITE_CONFIG.holidayText;
+            holiday.style.display = 'block';
+        }
+
+        // إرسال الطلب على واتساب
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const service = document.getElementById('service').value;
+            const area = document.getElementById('area').value;
+            const name = document.getElementById('name').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (!service || !area || !name) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+
+            let message = `السلام عليكم، عايز أحجز خدمة من منصة ساتڤيو (SATVIEW):\n`;
+            message += `👤 الاسم: ${name}\n`;
+            message += `🛠️ الخدمة: ${service}\n`;
+            message += `📍 المنطقة: ${area}\n`;
+            if (notes) {
+                message += `📝 ملاحظات: ${notes}\n`;
+            }
+
+            const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+
+</body>
+</html>
