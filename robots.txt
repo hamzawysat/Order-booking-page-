@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hamzawysat.github.io/Order-booking-page-/sitemap.xml
+Sitemap: https://hamzawysat.github.io/Order-booking-page-/sitemap.txt
