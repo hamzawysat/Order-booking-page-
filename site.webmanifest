@@ -1,0 +1,16 @@
+{
+  "name": "SATVIEW | ساتڤيو",
+  "short_name": "SATVIEW",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/hamzawysat/hamzawy-backend-v2/main/frontend-dist/images/LOGO_UPLOAD_HERE/logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
