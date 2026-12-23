@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://hamzawysat.github.io/satview-orders/sitemap.xml
+Sitemap: https://satview-orders.dynv6.net/sitemap.xml
