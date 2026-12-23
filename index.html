@@ -82,6 +82,11 @@
             padding:10px 14px; border-radius:12px; font-size:.9rem; font-weight:700; text-align:center; margin-bottom:18px; }
         .form-group { margin-bottom:16px; }
         label { display:block; font-size:.96rem; font-weight:800; margin-bottom:7px; }
+        .service-options { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+        .service-option { display:flex; align-items:center; gap:9px; margin:0; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:rgba(15,23,42,.55); font-size:.9rem; font-weight:700; cursor:pointer; }
+        .service-option input[type="checkbox"] { width:19px; height:19px; margin:0; flex:0 0 auto; accent-color:var(--accent); appearance:auto; }
+        .service-option span { line-height:1.5; }
+        @media (max-width:380px) { .service-options { grid-template-columns:1fr; } }
         select, input, textarea {
             width:100%; padding:13px 14px; border-radius:14px; border:1px solid var(--border);
             background-color:rgba(15,23,42,.75); color:var(--text-main); font-size:1rem; font-weight:600;
@@ -119,19 +124,18 @@
             <div id="holidayBox" class="holiday-box"></div>
             <form id="bookingForm">
                 <div class="form-group">
-                    <label for="service">1. اختر الخدمة المطلوبة *</label>
-                    <select id="service" required>
-                        <option value="" disabled selected>-- اختر الخدمة --</option>
-                        <option value="تركيب طبق دش">تركيب طبق دش</option>
-                        <option value="صيانة دش">صيانة دش</option>
-                        <option value="برمجة وتنزيل قنوات">برمجة وتنزيل قنوات</option>
-                        <option value="برمجة ريسيفر">برمجة ريسيفر</option>
-                        <option value="تركيب كاميرا DVR">تركيب كاميرا DVR</option>
-                        <option value="تركيب كاميرا WiFi">تركيب كاميرا WiFi</option>
-                        <option value="صيانة للكاميرات">صيانة للكاميرات</option>
-                        <option value="تعليق شاشة">تعليق شاشة</option>
-                        <option value="تغيير ليدات">تغيير ليدات</option>
-                    </select>
+                    <label>1. اختر الخدمات المطلوبة (يمكن اختيار 3 خدمات كحد أقصى) *</label>
+                    <div class="service-options" id="serviceOptions">
+                        <label class="service-option"><input type="checkbox" name="services" value="تركيب طبق دش"><span>تركيب طبق دش</span></label>
+                        <label class="service-option"><input type="checkbox" name="services" value="صيانة دش"><span>صيانة دش</span></label>
+                        <label class="service-option"><input type="checkbox" name="services" value="برمجة وتنزيل قنوات"><span>برمجة وتنزيل قنوات</span></label>
+                        <label class="service-option"><input type="checkbox" name="services" value="تركيب كاميرا DVR"><span>تركيب كاميرا DVR</span></label>
+                        <label class="service-option"><input type="checkbox" name="services" value="تركيب كاميرا WiFi"><span>تركيب كاميرا WiFi</span></label>
+                        <label class="service-option"><input type="checkbox" name="services" value="صيانة للكاميرات"><span>صيانة للكاميرات</span></label>
+                        <label class="service-option"><input type="checkbox" name="services" value="تعليق شاشة"><span>تعليق شاشة</span></label>
+                        <label class="service-option"><input type="checkbox" name="services" value="تغيير ليدات"><span>تغيير ليدات</span></label>
+                    </div>
+                    <div id="serviceLimitMsg" class="area-note" style="display:none;">يمكنك اختيار 3 خدمات فقط في الطلب الواحد.</div>
                 </div>
                 <div class="form-group">
                     <label for="area">2. اختر منطقتك *</label>
@@ -206,22 +210,36 @@
             holiday.style.display = 'block';
         }
 
+        // السماح باختيار 3 خدمات كحد أقصى
+        document.querySelectorAll('input[name="services"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const checked = document.querySelectorAll('input[name="services"]:checked');
+                const limitMessage = document.getElementById('serviceLimitMsg');
+                if (checked.length > 3) {
+                    this.checked = false;
+                    limitMessage.style.display = 'block';
+                } else {
+                    limitMessage.style.display = 'none';
+                }
+            });
+        });
+
         // إرسال الطلب على واتساب
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const service = document.getElementById('service').value;
+            const selectedServices = Array.from(document.querySelectorAll('input[name="services"]:checked')).map(input => input.value);
             const area = document.getElementById('area').value;
             const name = document.getElementById('name').value.trim();
             const notes = document.getElementById('notes').value.trim();
             const errorMsg = document.getElementById('errorMsg');
-            if (!service || !area || !name) {
+            if (!selectedServices.length || !area || !name) {
                 errorMsg.style.display = 'block';
                 return;
             }
             errorMsg.style.display = 'none';
             let message = `السلام عليكم، عايز أحجز خدمة من منصة ساتڤيو (SATVIEW):\n`;
             message += `👤 الاسم: ${name}\n`;
-            message += `🛠️ الخدمة: ${service}\n`;
+            message += `🛠️ الخدمات المطلوبة:\n- ${selectedServices.join('\n- ')}\n`;
             message += `📍 المنطقة: ${area}\n`;
             if (notes) {
                 message += `📝 ملاحظات: ${notes}\n`;
