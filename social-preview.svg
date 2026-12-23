@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8df8b"/>
+      <stop offset="1" stop-color="#c69a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="34" y="34" width="1132" height="562" rx="34" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="600" cy="238" r="144" fill="#26364d" stroke="url(#gold)" stroke-width="8"/>
+  <path d="M495 154h210v18H495z" fill="url(#gold)"/>
+  <text x="600" y="303" text-anchor="middle" font-family="Arial,sans-serif" font-size="150" font-weight="800" letter-spacing="-10" fill="#f8fafc">SV</text>
+  <circle cx="704" cy="291" r="12" fill="#38bdf8"/>
+  <text x="600" y="463" text-anchor="middle" font-family="Arial,sans-serif" font-size="82" font-weight="800" letter-spacing="5" fill="url(#gold)">SATVIEW</text>
+  <text x="600" y="525" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="600" fill="#e2e8f0">SERVICE BOOKING</text>
+  <path d="M440 558h320" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+</svg>
