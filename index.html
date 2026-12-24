@@ -135,7 +135,15 @@
         .error-msg { color:#f87171; font-size:.86rem; font-weight:700; margin-top:6px; display:none; }
             .seo-content { margin: 22px 0 4px; padding: 18px 16px; border: 1px solid var(--border); border-radius: 16px; background: rgba(15,23,42,.38); text-align: right; }
         .seo-content h2 { color: var(--accent); font-size: 1.12rem; font-weight: 900; margin: 0 0 8px; }
-        .seo-content h2:not(:first-child) { margin-top: 17px; }
+        .seo-accordion { border-bottom: 1px solid var(--border); }
+        .seo-accordion:last-child { border-bottom: 0; }
+        .seo-accordion summary { color: var(--accent); font-size: 1.02rem; font-weight: 900; padding: 13px 2px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .seo-accordion summary::-webkit-details-marker { display: none; }
+        .seo-accordion summary::after { content: "+"; font-size: 1.35rem; line-height: 1; color: #b8872d; flex: 0 0 auto; }
+        .seo-accordion[open] summary::after { content: "−"; }
+        .seo-accordion-content { padding: 0 2px 12px; }
+        .seo-accordion-content p { margin: 0; }
+
         .seo-content p { color: var(--text-muted); font-size: .91rem; font-weight: 600; line-height: 1.9; }
         .seo-content ul { padding-right: 20px; margin-top: 7px; color: var(--text-muted); font-size: .9rem; line-height: 1.95; }
         .seo-contact { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
@@ -307,16 +315,26 @@
                     <span>تأكيد الطلب عبر واتساب</span>
                 </button>
             </form>
-            <section class="seo-content" aria-labelledby="satview-services-heading">
-                <h2 id="satview-services-heading">خدمات ساتڤيو المنزلية في المعادي والمناطق المحيطة</h2>
-                <p>ساتڤيو (SATVIEW) يوفر خدمة منزلية متنقلة في المعادي والمناطق القريبة، حيث يتوجه الفني إلى موقع العميل بعد تسجيل الطلب. تشمل الخدمات تركيب أطباق الدش وصيانتها، ضبط إشارة الاستقبال، برمجة وتنزيل القنوات، تركيب وصيانة كاميرات المراقبة، تعليق الشاشات، وتغيير ليدات الشاشات.</p>
-
-                <h2>مناطق تغطية ساتڤيو</h2>
-                <p>نستقبل طلبات الخدمة من المعادي، زهراء المعادي، البساتين، دار السلام، صقر قريش، دجلة، عرب المعادي، كورنيش المعادي، حدائق المعادي وثكنات المعادي. يرجى اختيار المنطقة من قائمة الحجز للتأكد من توفر الخدمة فيها.</p>
-
-                <h2>الحجز والضمان</h2>
-                <p>اختر الخدمة والمنطقة من نموذج الحجز، وأدخل اسمك وتفاصيل الطلب لإرساله. يوجد ضمان لمدة 14 يوماً على أعمال الصيانة وفق شروط الخدمة المتفق عليها.</p>
-                <div class="seo-contact">للتواصل عبر واتساب: <a href="https://wa.me/201152822262?text=%5B%D8%B9%D9%85%D9%8A%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20-%20SATVIEW%5D%0A%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B3%D8%A7%D8%AA%DA%A4%D9%8A%D9%88%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A3%D9%88%20%D8%A3%D8%AA%D8%A7%D8%A8%D8%B9%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9." target="_blank" rel="noopener noreferrer">01152822262</a> أو <a href="https://wa.me/201152822263?text=%5B%D8%B9%D9%85%D9%8A%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20-%20SATVIEW%5D%0A%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B3%D8%A7%D8%AA%DA%A4%D9%8A%D9%88%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A3%D9%88%20%D8%A3%D8%AA%D8%A7%D8%A8%D8%B9%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9." target="_blank" rel="noopener noreferrer">01152822263</a></div>
+            <section class="seo-content" aria-label="معلومات عن خدمات ساتڤيو">
+                <details class="seo-accordion">
+                    <summary id="satview-services-heading" role="heading" aria-level="2">خدمات ساتڤيو المنزلية في المعادي والمناطق المحيطة</summary>
+                    <div class="seo-accordion-content">
+                        <p>ساتڤيو (SATVIEW) يوفر خدمة منزلية متنقلة في المعادي والمناطق القريبة، حيث يتوجه الفني إلى موقع العميل بعد تسجيل الطلب. تشمل الخدمات تركيب أطباق الدش وصيانتها، ضبط إشارة الاستقبال، برمجة وتنزيل القنوات، تركيب وصيانة كاميرات المراقبة، تعليق الشاشات، وتغيير ليدات الشاشات.</p>
+                    </div>
+                </details>
+                <details class="seo-accordion">
+                    <summary role="heading" aria-level="2">مناطق تغطية ساتڤيو</summary>
+                    <div class="seo-accordion-content">
+                        <p>نستقبل طلبات الخدمة من المعادي، زهراء المعادي، البساتين، دار السلام، صقر قريش، دجلة، عرب المعادي، كورنيش المعادي، حدائق المعادي وثكنات المعادي. يرجى اختيار المنطقة من قائمة الحجز للتأكد من توفر الخدمة فيها.</p>
+                    </div>
+                </details>
+                <details class="seo-accordion">
+                    <summary role="heading" aria-level="2">الحجز والضمان</summary>
+                    <div class="seo-accordion-content">
+                        <p>اختر الخدمة والمنطقة من نموذج الحجز، وأدخل اسمك وتفاصيل الطلب لإرساله. يوجد ضمان لمدة 14 يوماً على أعمال الصيانة وفق شروط الخدمة المتفق عليها.</p>
+                        <div class="seo-contact">للتواصل عبر واتساب: <a href="https://wa.me/201152822262?text=%5B%D8%B9%D9%85%D9%8A%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20-%20SATVIEW%5D%0A%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B3%D8%A7%D8%AA%DA%A4%D9%8A%D9%88%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A3%D9%88%20%D8%A3%D8%AA%D8%A7%D8%A8%D8%B9%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9." target="_blank" rel="noopener noreferrer">01152822262</a> أو <a href="https://wa.me/201152822263?text=%5B%D8%B9%D9%85%D9%8A%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20-%20SATVIEW%5D%0A%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B3%D8%A7%D8%AA%DA%A4%D9%8A%D9%88%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A3%D9%88%20%D8%A3%D8%AA%D8%A7%D8%A8%D8%B9%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9." target="_blank" rel="noopener noreferrer">01152822263</a></div>
+                    </div>
+                </details>
             </section>
             <div class="trust-bar">
                 <div class="trust-item"><strong>ضمان 14 يوم</strong>على الصيانة</div>
