@@ -11,7 +11,7 @@ const SATVIEW_AVAILABILITY = {
   waitingOrders: null,
 
   // رسائل تظهر عندما لا يتم إدخال أرقام مؤكدة.
-  techniciansFallback: "يتم التأكيد عند مراجعة الطلب",
+  techniciansFallback: "3",
   waitingFallback: "تتحدد حسب المنطقة ونوع الخدمة",
 
   // هذه الحالات تعني أن الخدمة تستقبل طلبات، ولا تعني ضمان وجود فني فوري.
