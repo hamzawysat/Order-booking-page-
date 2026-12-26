@@ -7,11 +7,11 @@ const SATVIEW_AVAILABILITY = {
   enabled: true,
 
   // اكتب رقمًا صحيحًا بعد التأكد منه، أو اتركه null.
-  techniciansAvailable: null,
+  techniciansAvailable: 3,
   waitingOrders: null,
 
   // رسائل تظهر عندما لا يتم إدخال أرقام مؤكدة.
-  techniciansFallback: "3",
+  techniciansFallback: "يتم التأكيد عند مراجعة الطلب",
   waitingFallback: "تتحدد حسب المنطقة ونوع الخدمة",
 
   // هذه الحالات تعني أن الخدمة تستقبل طلبات، ولا تعني ضمان وجود فني فوري.
