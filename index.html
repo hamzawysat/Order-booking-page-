@@ -76,6 +76,10 @@
         body.theme-offer {
             --accent: #fb7185; --banner-bg: linear-gradient(90deg, #e11d48, #f43f5e); --banner-text: #fff;
         }
+        body.theme-newyear {
+            --bg-dark: #081426; --card-bg: #10233d; --accent: #f5c76a; --accent-hover: #d9a441;
+            --banner-bg: linear-gradient(90deg, #10233d, #b88936, #10233d); --banner-text: #fff8e7; --border: #344b68;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
         body {
             background:
@@ -351,12 +355,12 @@
             // رقم الواتساب (بدون علامة +)
             whatsappNumber: '201152822263',
 
-            // الثيم: 'default' (عادي) | 'ramadan' (رمضان) | 'eid' (عيد) | 'offer' (عروض)
-            theme: 'default',
+            // الثيم: 'default' | 'ramadan' | 'eid' | 'offer' | 'newyear' (رأس السنة)
+            theme: 'newyear',
 
             // البانر العلوي (تهنئة أو عرض)
-            showBanner: false, // خليها true عشان يظهر
-            bannerText: '🌙 رمضان كريم من ساتڤيو! خصم 10% على ظبط الإشارة طوال الشهر',
+            showBanner: true, // خليها false لإخفاء البانر
+            bannerText: '✨ ساتڤيو تتمنى لكم عاماً جديداً سعيداً 2027 🎉',
 
             // إعلان الإجازة (مربع تنبيه فوق الفورم)
             showHoliday: false, // خليها true عشان يظهر
