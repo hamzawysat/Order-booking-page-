@@ -8,7 +8,7 @@ const SATVIEW_AVAILABILITY = {
 
   // اكتب رقمًا صحيحًا بعد التأكد منه، أو اتركه null.
   techniciansAvailable: 3,
-  waitingOrders: null,
+  waitingOrders: 2,
 
   // رسائل تظهر عندما لا يتم إدخال أرقام مؤكدة.
   techniciansFallback: "يتم التأكيد عند مراجعة الطلب",
